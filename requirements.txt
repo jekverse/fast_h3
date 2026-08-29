@@ -1,0 +1,12 @@
+# FastH3 Local Dependencies
+diffusers==0.40.0
+transformers
+accelerate
+av
+pillow
+numpy
+safetensors>=0.8.0
+gradio>=5.0.0
+gradio-client
+hf-transfer
+huggingface-hub<2

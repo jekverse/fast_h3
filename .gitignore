@@ -1,0 +1,22 @@
+# Virtual Environment
+.venv/
+env/
+venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Output Videos & Temp Files
+*.mp4
+*.mkv
+*.wav
+*.mp3
+fasth3-outputs/
+
+# Logs & System
+*.log
+.DS_Store
+.system_generated/
