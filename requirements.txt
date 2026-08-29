@@ -10,3 +10,4 @@ gradio>=5.0.0
 gradio-client
 hf-transfer
 huggingface-hub<2
+tabulate

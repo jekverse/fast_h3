@@ -34,7 +34,20 @@ uv pip install --python "$SCRIPT_DIR/.venv/bin/python" torch torchvision --index
 echo "📦 Menginstall dependensi FastH3 & Gradio..."
 uv pip install --python "$SCRIPT_DIR/.venv/bin/python" -r "$SCRIPT_DIR/requirements.txt"
 
-# 5. Verifikasi GPU & PyTorch
+# 5. (Opsional) Pre-download seluruh bobot model FastH3 + Qwen3-VL
+if [[ "$*" == *"--download-models"* ]] || [[ "$*" == *"-d"* ]]; then
+    echo "============================================================"
+    echo "📥 Mengunduh seluruh bobot model FastH3 & Text Encoder..."
+    echo "============================================================"
+    "$SCRIPT_DIR/.venv/bin/python" -c '
+from huggingface_hub import snapshot_download
+print("Mengunduh model FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree...")
+snapshot_download("FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree")
+print("✅ Seluruh bobot model berhasil diunduh dan tersimpan di cache!")
+'
+fi
+
+# 6. Verifikasi GPU & PyTorch
 echo "============================================================"
 echo "🔍 Melakukan Verifikasi Environment & GPU..."
 "$SCRIPT_DIR/.venv/bin/python" -c '
